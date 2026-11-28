@@ -66,3 +66,18 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
+
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.card-number {
+  font-size: 1.75rem; /* Larger than .card-title */
+  font-weight: 800;   /* Extra bold */
+  line-height: 1;
+  color: #2563eb;
+}
