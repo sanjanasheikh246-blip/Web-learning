@@ -1,56 +1,29 @@
-const todoList = [
-  {
-    id: 1,
-    userId: 1,
-    title: "Finish HTML & CSS layout",
-    completed: false,
-  },
-  {
-    id: 2,
-    userId: 1,
-    title: "Separate card UI and styles",
-    completed: true,
-  },
-  {
-    id: 3,
-    userId: 1,
-    title: "Wire up add and delete actions",
-    completed: false,
-  },
-];
+const API_URL = "https://jsonplaceholder.typicode.com/todos?_limit=10";
 
-function buildCardElement(template, todo) {
-  const fragment = template.content.cloneNode(true);
-  const card = fragment.querySelector(".card");
-  const titleEl = fragment.querySelector(".card-title");
-  const compltedEl = fragment.querySelector(".card-completed");
-  const numberEl = fragment.querySelector(".card-number");
-  const userIdEl = fragment.querySelector(".card-user-id");
+async function fetchTodos(url = API_URL) {
+  try {
+    const response = await fetch(url);
 
-  titleEl.textContent = todo.title;
-  compltedEl.textContent = todo.completed;
-  numberEl.textContent = `#${todo.id}`;
-  userIdEl.textContent = `User: ${todo.userId}`;
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
 
-  if (todo.completed) {
-    card.classList.add("is-completed");
+    const todos = await response.json();
+    return todos;
+  } catch (error) {
+    console.error("Failed to fetch todos:", error);
+    return my_todos; // Fallback to local mock data
+  }
+}
+
+async function initTodos() {
+  const container = document.getElementById("todo-list");
+  if (container) {
+    container.innerHTML = "<p>Loading todos...</p>";
   }
 
-  return card;
+  const todos = await fetchTodos();
+  renderTodoList("todo-list", todos);
 }
 
-function renderTodoList(containerId = "todo-list") {
-  const container = document.getElementById(containerId);
-  const template = document.getElementById("todo-card-template");
-
-  if (!container || !template) return;
-
-  container.innerHTML = "";
-
-  todoList.forEach((todo) => {
-    const card = buildCardElement(template, todo);
-    container.appendChild(card);
-  });
-}
-
-renderTodoList("todo-list");
+initTodos();
