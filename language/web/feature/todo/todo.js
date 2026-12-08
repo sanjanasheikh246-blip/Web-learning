@@ -8,7 +8,7 @@ async function fetchTodos() {
   }
 
   const data = await response.json();
-  return data;
+  return normalizeTodos(data);
 }
 
 function buildCardElement(template, todo) {
@@ -30,6 +30,21 @@ function buildCardElement(template, todo) {
 
   return card;
 }
+
+
+function normalizeTodos(data) {
+  if (!Array.isArray(data)) {
+    throw new Error("Expected todos response to be an array");
+  }
+
+  return data.map((item) => ({
+    id: Number(item.id),
+    userId: Number(item.userId),
+    title: typeof item.title === "string" ? item.title : "Untitled",
+    completed: Boolean(item.completed) == false ? 'Completed':'Not completed',
+  }));
+}
+
 
 async function renderTodoList(containerId = "todo-list") {
   const container = document.getElementById(containerId);
